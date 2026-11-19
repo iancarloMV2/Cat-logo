@@ -691,8 +691,7 @@
       respaldo: ['ARM-SILL', 'ODSS-ART', 'ARM-MSKY', 'LTF-YELX-EDP', 'ODSS-BHM', 'ODSS-WHT'],
       incluye: '6 muestras para tus clientes, guía de ventas completa y acceso prioritario al grupo', envioGratis: true,
     },
-    // Paquetes grandes para subir el ticket: mitad más vendidos, mitad mercancía que no se mueve.
-    // "ID*n" = n piezas de ese perfume. Máximo 20% abajo del valor; margen arriba de 25%.
+    // Paquetes grandes: "ID*n" = n piezas de ese perfume.
     {
       id: 3, nombre: 'Pack Mayorista', precio: 10999, piezas: 20, grande: true, bono: true, envioGratis: true,
       ids: ['ODSS-MND*2', 'AFN-9AM*2', 'ODSS-MEGA*2', 'BHA-ROM-PH', 'RAS-HMAL-EDP', 'LTFF-KHWAHA-EDP', 'LTF-YELX-EDP',
@@ -708,9 +707,7 @@
       respaldo: [],
       incluye: '15 de los más vendidos + 15 modelos para variar tu catálogo',
     },
-    // Ofertas: perfumes con existencia que casi no se venden (más de 6 meses de inventario al
-    // ritmo de los últimos 90 días). Máximo 20% abajo del valor y siempre arriba del costo.
-    // Sin respaldo: si uno se acaba, el paquete deja de mostrarse.
+    // Ofertas. Sin respaldo: si uno se acaba, el paquete deja de mostrarse.
     { id: 11, oferta: true, nombre: 'Pack Caballero', precio: 2999, piezas: 4, ids: ['RAS-HATL', 'HB-SCENT-EDT', 'LAC-RED-EDT', 'JDP-HERO'], respaldo: [] },
     { id: 12, oferta: true, nombre: 'Pack Dama', precio: 3399, piezas: 4, ids: ['CH-212VIP-W-EDP', 'ARG-CLOUDI', 'DK-BD', 'LAT-ECL'], respaldo: [] },
     { id: 13, oferta: true, nombre: 'Pack Árabe', precio: 2199, piezas: 4, ids: ['ARM-SILL', 'ARM-MILE', 'LAT-GLORY', 'LAT-ATH'], respaldo: [] },
@@ -778,6 +775,13 @@
 
   /** PREVENTA_FECHA viene como "Date(y,m,d)" (mes desde 0). Las celdas vacías llegan como
    *  1899 — esas no son fecha. Se toma el mediodía para no brincar de día por zona horaria. */
+  function hoyISO() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  /** "el 8 nov" o "pronto" si la fecha ya pasó. */
+  const elFecha = f => f === 'pronto' ? 'pronto' : 'el ' + f;
+
   function fechaPreventa(raw, mes) {
     if (!raw) return null;
     const m = String(raw).match(/^Date\((\d+),(\d+),(\d+)/);
@@ -810,7 +814,12 @@
         preventaISO: fechaPreventa(v(r, 'PREVENTA_FECHA'), 'iso'),
         preventaDisponible: parseInt(v(r, 'PREVENTA_DISPONIBLE')) || 0,
       }))
-      .filter(p => p.p1 > 0);
+      .filter(p => p.p1 > 0)
+      .map(p => {
+        // Si la fecha de llegada ya pasó, no se muestra una fecha vieja: se dice "pronto".
+        if (p.preventaISO && p.preventaISO < hoyISO()) { p.preventaFecha = 'pronto'; p.preventaCorta = 'pronto'; }
+        return p;
+      });
   }
 
   async function traerCatalogo() {
@@ -1149,7 +1158,7 @@
     else if (esTop(p)) tag = '<span class="tag top">Más vendido</span>';
     else if (p.stock <= 3 && !cupoPreventa(p)) tag = `<span class="tag poc">Quedan ${p.stock}</span>`;
     const cam = !pre && p.stock > 0 && cupoPreventa(p) > 0
-      ? `<p class="cam">🕓 +${cupoPreventa(p)} llegan el ${esc(p.preventaCorta)}</p>` : '';
+      ? `<p class="cam">🕓 +${cupoPreventa(p)} llegan ${esc(elFecha(p.preventaCorta))}</p>` : '';
     return `<article class="card${q ? ' sel' : ''}${max <= 0 ? ' agot' : ''}" data-id="${esc(p.id)}">` +
       `<button class="ph" type="button" data-act="ver" aria-label="Ver ${esc(p.perfume)}">${imgHTML(p, 400)}${rank && !pre ? '' : tag}${rank ? `<span class="rank">#${rank}</span>` : ''}<span class="qb"${q ? '' : ' hidden'}>${q}</span></button>` +
       `<div class="cuerpo"><p class="marca">${esc(p.marca)}</p><h3>${esc(p.perfume)}</h3>` +
@@ -1269,7 +1278,7 @@
     }
     cont.innerHTML = entries.map(([id, q]) => {
       const p = byId[id], pr = getPrice(p), npre = piezasPreventa(p, q);
-      const pre = npre ? `<p class="ci-pre">🕓 ${npre === q ? 'Preventa' : npre + ' de preventa'} · llega ~${esc(p.preventaFecha)}</p>` : '';
+      const pre = npre ? `<p class="ci-pre">🕓 ${npre === q ? 'Preventa' : npre + ' de preventa'} · llega ${p.preventaFecha === 'pronto' ? 'pronto' : '~' + esc(p.preventaFecha)}</p>` : '';
       return `<div class="ci" data-id="${esc(id)}"><span class="ci-f">${imgHTML(p, 120)}</span>` +
         `<div><p class="marca">${esc(p.marca)}</p><p class="ci-n">${esc(p.perfume)} ${esc(p.tamano)} ml</p>` +
         `<p class="ci-p">${dinero(pr)} c/u · <b>${dinero(q * pr)}</b></p>${pre}</div>` +
@@ -1309,10 +1318,10 @@
     av.hidden = false;
     if (enPreventa(p)) {
       av.className = 'aviso pre';
-      av.innerHTML = `🕓 <b>Preventa</b> — este perfume ya se agotó pero viene un pedido en camino, llega aprox. el <b>${esc(p.preventaFecha)}</b>. Quedan ${cupo} pieza(s) para apartar. Si el pedido se retrasa, esperas un poco más o te regresamos tu dinero si no llega a tiempo.`;
+      av.innerHTML = `🕓 <b>Preventa</b> — este perfume ya se agotó pero viene un pedido en camino, llega ${p.preventaFecha === 'pronto' ? '<b>pronto</b> (fecha por confirmar)' : 'aprox. el <b>' + esc(p.preventaFecha) + '</b>'}. Quedan ${cupo} pieza(s) para apartar. Si el pedido se retrasa, esperas un poco más o te regresamos tu dinero si no llega a tiempo.`;
     } else if (p.stock > 0 && cupo > 0) {
       av.className = 'aviso ok';
-      av.innerHTML = `Hay <b>${p.stock}</b> en existencia y llegan <b>${cupo}</b> más el ${esc(p.preventaFecha)}. Si pides más de ${p.stock}, las demás van en preventa.`;
+      av.innerHTML = `Hay <b>${p.stock}</b> en existencia y llegan <b>${cupo}</b> más ${esc(elFecha(p.preventaFecha))}. Si pides más de ${p.stock}, las demás van en preventa.`;
     } else if (p.stock > 0) {
       av.className = 'aviso ok';
       av.innerHTML = p.stock <= 3 ? `Quedan <b>${p.stock}</b> en existencia.` : `<b>${p.stock}</b> en existencia.`;
@@ -1469,7 +1478,7 @@
       const etiqueta = npre === q ? ' 🕓 PREVENTA' : npre ? ` (🕓 ${npre} de preventa)` : '';
       lines.push(`• *${p.marca} ${p.perfume}* ${p.tamano}ml${etiqueta}`);
       lines.push(`  ${q} pz × ${dinero(price)} = ${dinero(sub)}`);
-      if (npre) lines.push(`  Llega aprox. ${p.preventaFecha}`);
+      if (npre) lines.push(p.preventaFecha === 'pronto' ? '  Llega pronto (fecha por confirmar)' : `  Llega aprox. ${p.preventaFecha}`);
     }
     lines.push('─────────────────');
     lines.push(`*Total: ${dinero(total)} (${qty} pzas)*`);
@@ -1655,7 +1664,7 @@
     const fechas = {};
     allProducts.forEach(p => { if (cupoPreventa(p)) fechas[p.preventaFecha] = (fechas[p.preventaFecha] || 0) + 1; });
     const fecha = Object.keys(fechas).sort((a, b) => fechas[b] - fechas[a])[0];
-    $('banner-pre').innerHTML = `<span class="wrap"><span>🕓 <b>Preventa abierta</b> · ${nPre} perfumes llegan el ${esc(fecha || '')}</span><span class="ir">Ver →</span></span>`;
+    $('banner-pre').innerHTML = `<span class="wrap"><span>🕓 <b>Preventa abierta</b> · ${nPre} perfumes llegan ${esc(elFecha(fecha || ''))}</span><span class="ir">Ver →</span></span>`;
     $('banner-pre').hidden = !nPre;
   }
 
