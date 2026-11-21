@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tu plan para empezar · IanCarloMV</title>
+<meta name="description" content="Responde 4 preguntas y recibe tu plan para empezar a vender perfumes originales al mayoreo.">
+<style>
+  :root{--ink:#0b1531;--mute:#5d6786;--line:#e2e6f0;--bg:#f4f6fb;--card:#fff;--wa:#1da851;--wa2:#168a42;--wa-t:#e5f5ea;--rojo:#b93c0b;--r:16px}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:max(16px,env(safe-area-inset-left,0px));padding-block:20px 40px;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+  .wrap{max-width:520px;margin:0 auto;min-width:0}
+  .banner{background:var(--rojo);color:#fff;font-size:13px;font-weight:700;text-align:center;padding:8px;border-radius:10px;margin-bottom:14px}
+  .card{background:var(--card);border-radius:var(--r);box-shadow:0 1px 2px rgba(11,21,49,.06),0 4px 14px rgba(11,21,49,.05);padding:22px}
+  .brand{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700}
+  h1{font-size:26px;line-height:1.2;margin:8px 0 10px;text-wrap:balance}
+  h2{font-size:21px;line-height:1.25;margin:6px 0 14px;text-wrap:balance}
+  p{margin:0 0 12px;color:var(--ink)}
+  .mute{color:var(--mute);font-size:14px}
+  .opts{display:grid;gap:10px;margin-top:6px}
+  button.opt{width:100%;text-align:left;font:inherit;font-weight:600;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}
+  button.opt:hover,button.opt:focus-visible{border-color:var(--wa);outline:none;background:var(--wa-t)}
+  .btn{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:700;color:#fff;background:var(--wa);border:0;border-radius:12px;padding:15px 16px;cursor:pointer;margin-top:14px}
+  .btn:hover{background:var(--wa2)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
+  .prog>i{display:block;height:100%;background:var(--wa)}
+  .plan{background:var(--wa-t);border-radius:12px;padding:14px 16px;margin:12px 0}
+  .plan ol{margin:6px 0 0;padding-left:20px}
+  .plan li{margin:6px 0}
+  .foot{text-align:center;color:var(--mute);font-size:12px;margin-top:16px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner">BORRADOR · no publicado · revisar antes de activar</div>
+
+  <!-- Pantalla 0: inicio -->
+  <section id="s0" class="card">
+    <div class="brand">IanCarloMV · Mayoreo de perfumes originales</div>
+    <h1>Tu plan para empezar, según tu capital</h1>
+    <p>Responde 4 preguntas (menos de 1 minuto) y te digo qué pedir primero, cómo presentarlo a tus clientes y qué hacer la primera semana.</p>
+    <button class="btn" data-go="1">Empezar</button>
+    <p class="foot">Tus respuestas solo se usan para armar tu plan.</p>
+  </section>
+
+  <!-- Preguntas -->
+  <section id="q1" class="card" hidden>
+    <div class="prog"><i style="width:25%"></i></div>
+    <h2>¿Lo quieres para ti o para revender?</h2>
+    <div class="opts">
+      <button class="opt" data-k="intencion" data-v="Para mí" data-next="2">Para mí</button>
+      <button class="opt" data-k="intencion" data-v="Quiero revender" data-next="2">Quiero revender</button>
+      <button class="opt" data-k="intencion" data-v="Tengo tienda o negocio" data-next="2">Tengo tienda o negocio</button>
+    </div>
+  </section>
+
+  <section id="q2" class="card" hidden>
+    <div class="prog"><i style="width:50%"></i></div>
+    <h2>¿Ya has vendido perfume antes?</h2>
+    <div class="opts">
+      <button class="opt" data-k="experiencia" data-v="Nunca" data-next="3">Nunca</button>
+      <button class="opt" data-k="experiencia" data-v="Algo, por mi cuenta" data-next="3">Algo, por mi cuenta</button>
+      <button class="opt" data-k="experiencia" data-v="Sí, es mi negocio" data-next="3">Sí, es mi negocio</button>
+    </div>
+  </section>
+
+  <section id="q3" class="card" hidden>
+    <div class="prog"><i style="width:75%"></i></div>
+    <h2>¿Con cuánto capital arrancas?</h2>
+    <div class="opts">
+      <button class="opt" data-k="capital" data-v="Menos de $1,000" data-next="4">Menos de $1,000</button>
+      <button class="opt" data-k="capital" data-v="$1,000 a $4,999" data-next="4">$1,000 a $4,999</button>
+      <button class="opt" data-k="capital" data-v="$5,000 a $9,999" data-next="4">$5,000 a $9,999</button>
+      <button class="opt" data-k="capital" data-v="$10,000 o más" data-next="4">$10,000 o más</button>
+    </div>
+  </section>
+
+  <section id="q4" class="card" hidden>
+    <div class="prog"><i style="width:100%"></i></div>
+    <h2>¿Para cuándo quieres empezar?</h2>
+    <div class="opts">
+      <button class="opt" data-k="cuando" data-v="Esta semana" data-next="R">Esta semana</button>
+      <button class="opt" data-k="cuando" data-v="Este mes" data-next="R">Este mes</button>
+      <button class="opt" data-k="cuando" data-v="Solo estoy viendo" data-next="R">Solo estoy viendo</button>
+    </div>
+  </section>
+
+  <!-- Resultado -->
+  <section id="R" class="card" hidden>
+    <div class="brand">Tu plan</div>
+    <h2 id="rTitulo">Tu plan de arranque</h2>
+    <div id="rPlan" class="plan"></div>
+    <p class="mute" id="rNota"></p>
+    <a id="rWa" class="btn" href="#" target="_blank" rel="noopener">Recibir mi plan por WhatsApp</a>
+    <button class="btn ghost" id="rReinicia" type="button">Volver a empezar</button>
+  </section>
+</div>
+
+<script>
+(function(){
+  var WA = "5214761604759"; // 476 160 4759 (confirmar formato)
+  var ans = {}, origen = "bio";
+  try { var p = new URLSearchParams(location.search); origen = p.get("origen") || "bio"; } catch(e){}
+
+  function show(id){
+    ["s0","q1","q2","q3","q4","R"].forEach(function(x){
+      var el = document.getElementById(x); if(el) el.hidden = (x !== id);
+    });
+    window.scrollTo(0,0);
+  }
+
+  // Plan por rango de capital (BORRADOR: Ian revisa y aprueba cada texto)
+  var PLANES = {
+    "Menos de $1,000": {
+      t: "Todavía no alcanza para un pedido de mayoreo",
+      p: ["Junta tu capital hasta $1,000: ese es el mínimo para empezar.",
+          "Mientras tanto, conoce los perfumes con el catálogo y aprende cuáles se mueven más.",
+          "Cuando llegues a $1,000, escríbeme y armamos tu primer pedido."],
+      n: "Sin presión: cuando llegues al mínimo, aquí estoy."
+    },
+    "$1,000 a $4,999": {
+      t: "Tu plan para empezar con $1,000 a $4,999",
+      p: ["Arma tu primer pedido con los perfumes que más se mueven (lista por confirmar).",
+          "Lleva los perfumes a tu círculo cercano y anota qué pregunta la gente.",
+          "Revisa a la semana cuál se mueve y repite ese en tu siguiente pedido.",
+          "Con un ticket de $2,500 tienes producto para probar sin quedarte corto."],
+      n: "Ian te ayuda a armar el pedido por WhatsApp."
+    },
+    "$5,000 a $9,999": {
+      t: "Tu plan para empezar con $5,000 a $9,999",
+      p: ["Arranca con un pedido de $2,500 a $3,500 para tener variedad de producto.",
+          "Divide tu pedido: los que más salen para vender y 2 o 3 nuevos para probar.",
+          "Ponle precio de reventa a cada perfume antes de presentarlo a tus clientes.",
+          "A la semana, revisa qué se vendió y ajusta el siguiente pedido."],
+      n: "Ian te ayuda a armar el pedido por WhatsApp."
+    },
+    "$10,000 o más": {
+      t: "Tu plan de volumen para empezar",
+      p: ["Arma un pedido grande con la lista completa de los perfumes que más se mueven (por confirmar).",
+          "Coordina con Ian la entrega: recoger en bodega o envío a todo el país.",
+          "Define desde el inicio cómo vas a presentar y vender cada perfume.",
+          "Pide acompañamiento para el primer mes."],
+      n: "Como tu capital es alto, Ian te atiende directo."
+    }
+  };
+
+  function resultado(){
+    var c = ans.capital, plan = PLANES[c];
+    var titulo = document.getElementById("rTitulo");
+    var box = document.getElementById("rPlan");
+    var nota = document.getElementById("rNota");
+    box.innerHTML = "";
+    if (ans.intencion === "Para mí") {
+      titulo.textContent = "Este plan es para revender";
+      box.innerHTML = "<p>Si es para uso personal, puedes ver nuestro menudeo escribiéndonos <b>PRECIO</b> por Instagram a La Perfumería MV.</p>";
+      nota.textContent = "";
+    } else if (!plan) {
+      titulo.textContent = "Tu plan";
+      box.innerHTML = "<p>Responde las preguntas para ver tu plan.</p>";
+    } else {
+      titulo.textContent = plan.t;
+      var ol = document.createElement("ol");
+      plan.p.forEach(function(s){ var li = document.createElement("li"); li.textContent = s; ol.appendChild(li); });
+      box.appendChild(ol);
+      nota.textContent = plan.n;
+    }
+    var msg = "Hola Ian, hice el quiz y quiero mi plan.\n" +
+      "Intención: " + (ans.intencion||"") + "\n" +
+      "Experiencia: " + (ans.experiencia||"") + "\n" +
+      "Capital: " + (ans.capital||"") + "\n" +
+      "Cuándo: " + (ans.cuando||"") + "\n" +
+      "Origen: " + origen;
+    document.getElementById("rWa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+  }
+
+  document.querySelectorAll("[data-go]").forEach(function(b){
+    b.addEventListener("click", function(){ show("q1"); });
+  });
+  document.querySelectorAll("button.opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      ans[b.dataset.k] = b.dataset.v;
+      var nx = b.dataset.next;
+      if (nx === "R") { resultado(); show("R"); } else { show("q" + nx); }
+    });
+  });
+  document.getElementById("rReinicia").addEventListener("click", function(){
+    ans = {}; show("s0");
+  });
+})();
+</script>
+</body>
+</html>
