@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo de decants · IanCarloMV</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap">
+<style>
+:root{--fg:#111;--mut:#6b6b6b;--line:#e8e8e8;--chip:#f5f5f5;--gold:#B8902F;--f:'Archivo',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--fg);font-family:var(--f);font-size:15px}
+.wrap{max-width:820px;margin:0 auto;padding:16px 16px 140px}
+header h1{font-size:26px;font-weight:900;margin:0}header h1 span{color:var(--gold)}
+header p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+h2{font-size:17px;font-weight:800;margin:0 0 8px}
+.sm{font-size:13px}.mut{color:var(--mut)}.num{font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;background:#fff;color:var(--fg)}
+button{font:inherit;font-weight:800;cursor:pointer;border-radius:10px;border:1px solid var(--fg);background:var(--fg);color:#fff;padding:10px 14px}
+button.g{background:#fff;color:var(--fg)}button.s{padding:6px 10px;font-size:13px}button:disabled{opacity:.4;cursor:default}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{background:var(--chip);color:var(--fg);border-color:var(--chip);padding:6px 12px;font-size:13px}
+.chips button[aria-pressed=true]{background:var(--fg);color:#fff;border-color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px}
+.p{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px;align-content:start}
+.p img,.p .ph{width:100%;height:150px;object-fit:contain;border-radius:10px;background:#fff}
+.p .ph{display:grid;place-items:center;background:var(--chip);font-weight:900;font-size:28px;color:var(--mut)}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--chip)}
+.tam{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:34px;height:34px;padding:0;font-size:18px}
+.qty b{min-width:22px;text-align:center}
+.price b{font-size:18px;font-weight:900}.price s{color:var(--mut);font-size:13px;margin-left:4px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px;border-bottom:1px solid var(--line);text-align:left}th{font-size:12px;color:var(--mut)}td.r,th.r{text-align:right}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar .in{max-width:820px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.gold{color:var(--gold)}
+.ago{opacity:.55}.tag.no{background:#111;color:#fff}.tag.po{background:var(--gold);color:#fff}
+.niv{font-size:13px}.niv td,.niv th{padding:5px 6px}.niv tr.act td{background:#111;color:#fff;font-weight:800}.niv tr.act .mut{color:#ddd}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:9;align-items:end;justify-content:center}
+.modal.on{display:flex}.sheet{background:#fff;width:100%;max-width:820px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:#111;color:#fff;padding:10px 14px;border-radius:10px;font-weight:700;z-index:10}
+</style></head><body>
+<div class="wrap">
+<header><h1>Decants <span>IanCarloMV</span></h1><p>Perfume original en decant. Elige, arma tu pedido y mándalo por WhatsApp.</p><p class="sm mut" id="act">Cargando catálogo…</p></header>
+<div class="card"><h2>¿Qué es un decant?</h2><p class="sm" style="margin:0">Es perfume <b>original</b> pasado de la botella a un frasco chico con atomizador, para que lo uses sin comprar la botella completa. <b>10 ml</b> rinde alrededor de <b>1 mes</b> de uso diario; <b>5 ml</b>, unas 2 semanas.</p></div>
+<div class="chips" style="margin-top:12px" id="mo" role="tablist"><button data-m="publico" aria-pressed="false">Precio por pieza</button><button data-m="mayoreo" aria-pressed="false">MAYOREO (5 piezas o más)</button></div>
+<div id="bm"><div class="card"><h2>MAYOREO · entre más piezas, más barato</h2><p class="sm" style="margin:0 0 8px">Compras a precio de mayoreo y lo revendes al <b>precio normal</b>. El nivel se cuenta con <b>todas las piezas de tu pedido</b>: puedes mezclar perfumes y tamaños.</p>
+<table><tr><th>Piezas en tu pedido</th><th class="r">Descuento</th></tr><tr><td>5 a 9</td><td class="r"><b>30%</b></td></tr><tr><td>10 a 24</td><td class="r"><b>35%</b></td></tr><tr><td>25 a 49</td><td class="r"><b>40%</b></td></tr><tr><td>50 a 99</td><td class="r"><b>hasta 45%</b></td></tr><tr><td>100 o más</td><td class="r"><b>hasta 50%</b></td></tr></table>
+<p class="sm mut" style="margin:8px 0 0">Pago por adelantado. En cada perfume ves la tabla con su precio exacto por pieza en cada nivel; el renglón negro es el que te toca con lo que llevas.</p></div></div></div>
+<div class="card">
+<input id="q" type="search" placeholder="Buscar perfume, marca o nota…" aria-label="Buscar">
+<div class="chips" style="margin-top:8px" id="fg"></div>
+<div class="grid" id="lista"></div>
+</div>
+</div>
+<div class="bar"><div class="in"><div><b class="num" id="bpz">0 piezas</b><div class="sm mut" id="btot">Agrega perfumes</div></div><button id="ver" disabled>Ver pedido</button></div></div>
+<div class="modal" id="m"><div class="sheet" role="dialog" aria-label="Tu pedido">
+<div class="row sp"><h2 style="margin:0">Tu pedido</h2><button class="g s" id="cerrar">Cerrar</button></div>
+<div id="res" style="margin-top:10px"></div>
+<label class="sm" id="nomlab" style="display:block;margin-top:12px"><b>¿Quién pide? (tu nombre y negocio)</b><input id="nom" placeholder="Ej. Juan · Master Gym"></label>
+<label class="sm" style="display:block;margin-top:8px"><b>Notas (opcional)</b><textarea id="nota" rows="2" placeholder="Día de entrega, encargos de clientes, etc."></textarea></label>
+<div class="row" style="margin-top:12px"><button id="wa">Enviar pedido por WhatsApp</button><button class="g" id="cp">Copiar pedido</button><button class="g" id="vac">Vaciar</button></div>
+<p class="sm mut">Se abre WhatsApp con tu pedido listo al <b>476 160 4759</b>. Te confirmamos existencias y día de entrega.</p>
+</div></div>
+<script>
+let MODO=/mayoreo/i.test(location.hash+location.search)?'mayoreo':'publico';
+let P=[];
+const NIV=[{d:5,h:9,p:30,l:'5 a 9'},{d:10,h:24,p:35,l:'10 a 24'},{d:25,h:49,p:40,l:'25 a 49'},{d:50,h:99,p:45,l:'50 a 99'},{d:100,h:1e9,p:50,l:'100 o más'}];
+const ni=n=>NIV.findIndex(x=>n>=x.d&&n<=x.h);
+const WA='524761604759';
+const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Math.round(n).toLocaleString('es-MX');
+let cart={},filtro='Todos';
+try{cart=JSON.parse(localStorage.getItem('cat-'+MODO)||'{}')}catch(e){}
+const guarda=()=>{try{localStorage.setItem('cat-'+MODO,JSON.stringify(cart))}catch(e){}};
+const piezas=()=>Object.entries(cart).filter(([k])=>!P.length||pp(k).p).reduce((a,[,b])=>a+b,0);
+const nivel=n=>NIV.find(x=>n>=x.d&&n<=x.h);
+const arr=(p,t)=>p['t'+t]||[t==10?p.p10:p.p5];
+const pu=(p,t,n)=>{const a=arr(p,t);if(MODO!=='mayoreo')return a[0];const i=ni(n);return i>=0?(a[i+1]||a[0]):a[0]};
+const pp=k=>{const [num,t]=k.split('|');const p=P.find(x=>x.n==num);return {p,t:+t,pub:p?arr(p,+t)[0]:0}};
+function tablaNiv(p,n){const i=ni(n);const h5=!!p.p5,h10=!!p.p10;const fila=(lab,ix,act)=>`<tr${act?' class="act"':''}><td>${lab}</td>${h5?`<td class="r num">${money(arr(p,5)[ix])}</td>`:''}${h10?`<td class="r num">${money(arr(p,10)[ix])}</td>`:''}</tr>`;
+ return `<table class="niv"><tr><th>Piezas del pedido</th>${h5?'<th class="r">5 ml</th>':''}${h10?'<th class="r">10 ml</th>':''}</tr>${fila('Precio normal (1 a 4)',0,i<0)}${NIV.map((v,j)=>fila(v.l,j+1,i===j)).join('')}</table>`}
+function pinta(){const q=$('#q').value.trim().toLowerCase();const n=piezas();
+ const ago=p=>(p.p5?p.d5==='no':true)&&(p.p10?p.d10==='no':true);const L=P.filter(p=>(filtro==='Todos'||p.g===filtro)&&(!q||(p.m+' '+p.nom+' '+p.no+' '+p.f).toLowerCase().includes(q))).sort((a,b)=>ago(a)-ago(b)||a.n-b.n);
+ $('#lista').innerHTML=L.length?L.map(p=>`<div class="p${ago(p)?' ago':''}">${p.foto?`<img src="${p.foto}" alt="${esc(p.m+' '+p.nom)}" loading="lazy">`:`<div class="ph">#${p.n}</div>`}
+ <div><span class="sm mut">#${p.n} · ${esc(p.m)}</span><div style="font-weight:900;font-size:17px">${esc(p.nom)}</div><div class="row" style="margin-top:4px"><span class="tag">${esc(p.g)}</span>${p.f?`<span class="tag">${esc(p.f)}</span>`:''}</div>${p.no?`<div class="sm mut" style="margin-top:4px">${esc(p.no)}</div>`:''}</div>
+ ${MODO==='mayoreo'?tablaNiv(p,n):''}${[10,5].filter(t=>t==10?p.p10:p.p5).map(t=>{const k=p.n+'|'+t;const pub=arr(p,t)[0];const c=cart[k]||0;const dv=p['d'+t]||'si';
+  return `<div class="tam"><div><span class="sm"><b>${t} ml</b></span> ${dv==='no'?'<span class="tag no">Agotado</span>':dv==='pocas'?'<span class="tag po">Últimas piezas</span>':''}${MODO==='mayoreo'?'':`<div class="price"><b>${money(pub)}</b></div>`}</div>
+  <div class="qty"><button class="g" data-k="${k}" data-d="-1" aria-label="Quitar ${t} ml" ${c?'':'disabled'}>−</button><b class="num">${c}</b><button data-k="${k}" data-d="1" aria-label="Agregar ${t} ml" ${dv==='no'?'disabled':''}>+</button></div></div>`}).join('')}</div>`).join(''):`<p class="sm mut">${P.length?'No hay perfumes con esa búsqueda.':'Cargando…'}</p>`;
+ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;cart[k]=Math.max(0,(cart[k]||0)+(+b.dataset.d));if(!cart[k])delete cart[k];guarda();pinta()});
+ barra()}
+function totales(){const n=piezas();let t=0,pub=0;const rows=Object.entries(cart).filter(([k])=>pp(k).p).map(([k,c])=>{const x=pp(k);const u=pu(x.p,x.t,n);t+=u*c;pub+=x.pub*c;return {...x,c,u}}).sort((a,b)=>a.p.n-b.p.n||b.t-a.t);return {n,t,pub,rows}}
+function barra(){const {n,t,pub}=totales();$('#bpz').textContent=n+(n===1?' pieza':' piezas');$('#ver').disabled=!n;
+ let s=n?`Total ${money(t)}`:'Agrega perfumes';
+ if(MODO==='mayoreo'&&n){const v=nivel(n);const sig=NIV.find(x=>x.d>n);s+=v?` · nivel ${v.l} piezas`:'';if(!v)s+=` · mínimo 5 piezas (te faltan ${5-n})`;else if(sig)s+=` · con ${sig.d-n} más bajas de precio`;}
+ $('#btot').textContent=s}
+function texto(){const {n,t,pub,rows}=totales();const v=nivel(n);
+ let s=`*Pedido de decants${MODO==='mayoreo'?' · MAYOREO':''}*\n`;const nom=$('#nom').value.trim();if(nom)s+=`${MODO==='mayoreo'?'Revendedor':'De'}: ${nom}\n`;s+='\n';
+ rows.forEach(r=>{s+=`• ${r.c} × #${r.p.n} ${r.p.m} ${r.p.nom} ${r.t} ml — ${money(r.u)} c/u = ${money(r.u*r.c)}\n`});
+ s+=`\nPiezas: ${n}\nTotal: ${money(t)}`;if(MODO==='mayoreo'){s+=v?` (MAYOREO ${v.l} piezas)`:' (precio normal: el mayoreo empieza en 5 piezas)';s+=`\nTú lo vendes en: ${money(pub)}`}
+ const no=$('#nota').value.trim();if(no)s+=`\n\nNotas: ${no}`;return s}
+function resumen(){const {n,t,pub,rows}=totales();const v=nivel(n);
+ $('#res').innerHTML=`<table><tr><th>Perfume</th><th class="r">Pzas</th><th class="r">C/u</th><th class="r">Total</th></tr>${rows.map(r=>`<tr><td class="sm">#${r.p.n} ${esc(r.p.m+' '+r.p.nom)} · ${r.t} ml</td><td class="r num">${r.c}</td><td class="r num">${money(r.u)}</td><td class="r num">${money(r.u*r.c)}</td></tr>`).join('')}
+ <tr><td><b>Total</b></td><td class="r num"><b>${n}</b></td><td></td><td class="r num"><b>${money(t)}</b></td></tr></table>
+ ${MODO==='mayoreo'?`<p class="sm" style="margin:8px 0 0">${v?`Nivel <b>${v.l} piezas</b>.`:`El mayoreo empieza en <b>5 piezas</b>; te faltan ${5-n}.`} Vendiéndolo a precio público recibes <b>${money(pub)}</b>: te quedan <b class="gold">${money(pub-t)}</b>.</p>`:''}`}
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)};
+$('#fg').innerHTML=['Todos','Hombre','Mujer','Unisex'].map(g=>`<button aria-pressed="${g===filtro}" data-g="${g}">${g}</button>`).join('');
+$('#fg').onclick=e=>{const g=e.target.dataset.g;if(!g)return;filtro=g;document.querySelectorAll('#fg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));pinta()};
+$('#q').oninput=pinta;
+$('#ver').onclick=()=>{resumen();$('#m').classList.add('on')};$('#cerrar').onclick=()=>$('#m').classList.remove('on');
+$('#m').onclick=e=>{if(e.target.id==='m')$('#m').classList.remove('on')};
+$('#wa').onclick=()=>{const u='https://wa.me/'+WA+'?text='+encodeURIComponent(texto());const w=window.open(u,'_blank');if(!w)location.href=u};
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(texto());toast('Pedido copiado. Pégalo en WhatsApp.')}catch(e){toast('No se pudo copiar')}};
+$('#vac').onclick=()=>{cart={};guarda();pinta();resumen();$('#m').classList.remove('on')};
+function modo(m){MODO=m;try{cart=JSON.parse(localStorage.getItem('cat-'+MODO)||'{}')}catch(e){cart={}}
+ document.querySelectorAll('#mo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('#bm').style.display=m==='mayoreo'?'':'none';
+ $('#nomlab').firstChild.textContent=m==='mayoreo'?'Tu nombre':'¿Quién pide? (tu nombre y negocio)';pinta()}
+$('#mo').onclick=e=>{const m=e.target.dataset.m;if(m){modo(m);try{history.replaceState(null,'',m==='mayoreo'?'#mayoreo':location.pathname)}catch(_){}}};
+modo(MODO);
+fetch('datos.json?v='+Date.now()).then(r=>r.json()).then(d=>{P=d.perfumes||[];const disp=P.filter(p=>p.d5!=='no'||p.d10==='si'||p.d10==='pocas').length;
+ $('#act').textContent=`${disp} perfumes disponibles · actualizado ${d.actualizado||''}`;
+ for(const k of Object.keys(cart)){const x=pp(k);if(!x.p||x.p['d'+x.t]==='no')delete cart[k]}pinta()}).catch(()=>{$('#act').textContent='No se pudo cargar el catálogo. Intenta de nuevo en un momento.'});
+</script></body></html>
