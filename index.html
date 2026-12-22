@@ -9,19 +9,22 @@
 <meta property="og:title" content="IanCarloMV — Perfumes originales al mayoreo">
 <meta property="og:description" content="Desde 5 piezas pagas menos por cada una. Paquetes para empezar a revender.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://docs.google.com" crossorigin>
 <link rel="preconnect" href="https://drive.google.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap"></noscript>
 <script>
   // La página de prueba (nuevo.html) no manda estadísticas ni registra pedidos.
   const MODO_PRUEBA = /nuevo\.html$/i.test(location.pathname);
   window.dataLayer = window.dataLayer || [];
   function gtag(){ dataLayer.push(arguments); }
   if (!MODO_PRUEBA) {
-    const s = document.createElement('script');
-    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-4JPVKX2JNN';
-    document.head.appendChild(s);
+    // Las estadísticas se cargan después, para no competir con el catálogo en datos móviles.
+    window.addEventListener('load', () => setTimeout(() => {
+      const s = document.createElement('script');
+      s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-4JPVKX2JNN';
+      document.head.appendChild(s);
+    }, 3500));
     gtag('js', new Date());
     gtag('config', 'G-4JPVKX2JNN');
   }
@@ -110,6 +113,19 @@
   .banner-pre b { color: var(--ambar); }
   .banner-pre .ir { flex: none; font-weight: 800; color: var(--ambar); }
 
+  /* ---------- Zona de preventa ---------- */
+  .pvz { background: linear-gradient(160deg, #3a1d00, #9a5200); color: #fff; }
+  .pvz .seccion { padding-block: 26px 22px; }
+  .pvz .ey { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; background: var(--oro); color: var(--ink); padding: 5px 10px; border-radius: 999px; margin: 0 0 10px; }
+  .pvz h2 { color: #fff; margin: 0; font-size: clamp(24px, 6vw, 34px); }
+  .pvz .lead { color: #ffe3bd; margin: 6px 0 0; }
+  .pvz .top-lista .card { color: var(--ink); }
+  .pvz-btn { display: block; text-align: center; margin-top: 14px; background: var(--oro); color: var(--ink); font-weight: 800; font-size: 16px; padding: 14px; border-radius: 14px; text-decoration: none; }
+  .card.pv { border: 2px solid #e08a00; }
+  .pvb { margin: 0 0 4px; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: #c46a00; border-radius: 6px; padding: 4px 7px; justify-self: start; align-self: flex-start; }
+  .vermas { display: block; width: 100%; margin: 0 0 30px; height: 50px; border-radius: 14px; border: 1.5px solid var(--azul); background: #fff; color: var(--azul); font-weight: 800; font-size: 15px; }
+  .grid .card { content-visibility: auto; contain-intrinsic-size: auto 360px; }
+
   /* ---------- Más vendidos ---------- */
   .top-lista { display: grid; grid-auto-flow: column; grid-auto-columns: min(46%, 230px); gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; margin: 14px -16px 0; padding: 2px 16px 8px; scrollbar-width: none; }
   .top-lista::-webkit-scrollbar { display: none; }
@@ -162,7 +178,7 @@
   /* ---------- Catálogo ---------- */
   .cat-h { padding-block: 30px 6px; }
   .cat-h h2 { font-size: clamp(23px, 5.6vw, 32px); margin: 0; font-weight: 800; letter-spacing: -.015em; }
-  .filtros { position: sticky; top: 0; z-index: 20; background: rgba(244,246,251,.96); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .filtros { position: sticky; top: 0; z-index: 20; background: #f4f6fb; border-bottom: 1px solid var(--line); }
   .filtros .wrap { padding-block: 10px; display: grid; gap: 8px; }
   .buscar input { width: 100%; height: 46px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 14px; font-size: 16px; background: #fff; }
   .buscar input:focus { outline: none; border-color: var(--azul); }
@@ -170,8 +186,8 @@
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; height: 34px; padding: 0 13px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; font-size: 13px; font-weight: 700; color: var(--ink2); white-space: nowrap; }
   .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .chip.pre { color: var(--ambar); border-color: #f1d3a8; background: var(--ambar-t); }
-  .chip.pre.on { background: var(--ambar); border-color: var(--ambar); color: #fff; }
+  .chip.pre { color: #fff; border-color: #e07800; background: #e07800; font-weight: 800; }
+  .chip.pre.on { background: var(--ink); border-color: var(--ink); color: var(--oro); }
   select.chip { appearance: none; -webkit-appearance: none; padding-right: 30px; max-width: 220px; background-color: #fff; background-repeat: no-repeat; background-position: right 11px center;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23374160' stroke-width='2'/%3E%3C/svg%3E"); }
   select.chip.on { background-color: var(--ink); color: #fff; background-repeat: no-repeat; background-position: right 11px center;
@@ -188,7 +204,7 @@
   .ph img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .sinfoto { width: 100%; height: 100%; display: grid; place-items: center; font-size: 34px; font-weight: 800; color: #b9c2dc; }
   .tag { position: absolute; left: 8px; top: 8px; max-width: calc(100% - 50px); font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 999px; background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(11,21,49,.14); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tag.pre { background: var(--ambar); color: #fff; }
+  .tag.pre { background: #e07800; color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
   .tag.ago { background: rgba(11,21,49,.82); color: #fff; }
   .tag.poc { color: var(--rojo); }
   .tag.top { background: var(--oro); color: var(--ink); }
@@ -202,7 +218,7 @@
   .pill.on { background: var(--verde-t); color: var(--verde); }
   .pr b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; }
   .menudeo { font-size: 12px; color: var(--mute); font-weight: 700; }
-  .cam { font-size: 11.5px; color: var(--ambar); font-weight: 700; margin: 4px 0 0; }
+  .cam { font-size: 12px; color: #7a3f00; background: var(--ambar-t); border: 1px solid #f1c98f; border-radius: 8px; padding: 4px 7px; font-weight: 800; margin: 6px 0 0; }
   .add { width: 100%; margin-top: 8px; height: 42px; border-radius: 11px; border: 0; background: var(--azul); color: #fff; font-weight: 800; font-size: 14px; }
   .add:active { background: var(--azul2); }
   .step { margin-top: 8px; display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; height: 42px; border-radius: 11px; background: var(--azul-t); }
@@ -394,6 +410,16 @@
 
 <a class="banner-pre" id="banner-pre" href="#preventa" onclick="irAPreventa(); return false;" hidden></a>
 
+<section class="pvz" id="pv-zona" hidden>
+  <div class="wrap seccion">
+    <p class="ey">🕓 Preventa</p>
+    <h2 id="pv-titulo">Preventa abierta</h2>
+    <p class="lead" id="pv-sub">Apártalo hoy y asegura tu pieza.</p>
+    <div class="top-lista" id="pv-lista"></div>
+    <a class="pvz-btn" href="#preventa" id="pv-todos" onclick="irAPreventa(); return false;">Ver toda la preventa →</a>
+  </div>
+</section>
+
 <section class="sec-w" id="recomendados">
   <div class="wrap seccion">
     <h2>Los más vendidos</h2>
@@ -456,6 +482,7 @@
     <div id="estado" class="estado"><div class="girar"></div>Cargando catálogo…</div>
     <div id="vacio" class="estado" hidden>No encontramos ese perfume.<br><button class="btn claro" type="button" onclick="limpiarFiltros()">Ver todo el catálogo</button></div>
     <div id="grid" class="grid"></div>
+    <button class="vermas" id="vermas" type="button" hidden>Ver más perfumes</button>
   </div>
 </section>
 
@@ -866,7 +893,8 @@
     if (cache) ponerProductos(cache);
     try {
       const lista = await traerCatalogo();
-      ponerProductos(lista);
+      const firma = l => JSON.stringify([...l].sort((a, b) => a.id < b.id ? -1 : 1));
+      if (!cache || firma(lista) !== firma(cache)) ponerProductos(lista);
       ls.set(CACHE_KEY, JSON.stringify({ t: Date.now(), p: lista }));
     } catch (e) {
       console.error(e);
@@ -1145,22 +1173,31 @@
     const q = cart[p.id] || 0, max = maxAddable(p), pre = enPreventa(p);
     let tag = '';
     if (max <= 0) tag = '<span class="tag ago">Agotado</span>';
-    else if (pre) tag = `<span class="tag pre">Preventa · ${esc(p.preventaCorta)}</span>`;
+    else if (pre) tag = '<span class="tag pre">Preventa</span>';
     else if (esTop(p)) tag = '<span class="tag top">Más vendido</span>';
     else if (p.stock <= 3 && !cupoPreventa(p)) tag = `<span class="tag poc">Quedan ${p.stock}</span>`;
     const cam = !pre && p.stock > 0 && cupoPreventa(p) > 0
-      ? `<p class="cam">🕓 +${cupoPreventa(p)} llegan el ${esc(p.preventaCorta)}</p>` : '';
-    return `<article class="card${q ? ' sel' : ''}${max <= 0 ? ' agot' : ''}" data-id="${esc(p.id)}">` +
-      `<button class="ph" type="button" data-act="ver" aria-label="Ver ${esc(p.perfume)}">${imgHTML(p, 400)}${rank && !pre ? '' : tag}${rank ? `<span class="rank">#${rank}</span>` : ''}<span class="qb"${q ? '' : ' hidden'}>${q}</span></button>` +
-      `<div class="cuerpo"><p class="marca">${esc(p.marca)}</p><h3>${esc(p.perfume)}</h3>` +
+      ? `<p class="cam">🕓 Preventa: +${cupoPreventa(p)} llegan el ${esc(p.preventaCorta)}</p>` : '';
+    const pvb = cupoPreventa(p) > 0 ? `<p class="pvb">${pre ? '🕓 Preventa · llega' : '🕓 Más en preventa ·'} ${esc(p.preventaCorta)}</p>` : '';
+    return `<article class="card${q ? ' sel' : ''}${max <= 0 ? ' agot' : ''}${pre ? ' pv' : ''}" data-id="${esc(p.id)}">` +
+      `<button class="ph" type="button" data-act="ver" aria-label="Ver ${esc(p.perfume)}">${imgHTML(p, 300)}${rank && !pre ? '' : tag}${rank ? `<span class="rank">#${rank}</span>` : ''}<span class="qb"${q ? '' : ' hidden'}>${q}</span></button>` +
+      `<div class="cuerpo">${pre ? pvb : ''}<p class="marca">${esc(p.marca)}</p><h3>${esc(p.perfume)}</h3>` +
       `<p class="meta">${esc(p.tamano)} ml${p.notas ? ' · ' + esc(p.notas) : ''}</p>` +
       `<div class="pr">${precioHTML(p)}</div>${cam}<div class="ctl">${ctlHTML(p)}</div></div></article>`;
   }
 
+  /* En el celular se pintan pocas tarjetas y el resto con "Ver más": dibujar las ~230 de
+   * golpe era lo que trababa la página con datos móviles. */
+  const PAGINA = 20;
+  let verN = PAGINA, filtroPrevio = '';
   function renderGrid() {
     if (!allProducts.length) return;
     const lista = filtrados();
-    $('grid').innerHTML = lista.map(p => cardHTML(p)).join('');
+    const clave = filtroTipo + '|' + filtroMarca + '|' + busqueda;
+    if (clave !== filtroPrevio) { verN = PAGINA; filtroPrevio = clave; }
+    $('grid').innerHTML = lista.slice(0, verN).map(p => cardHTML(p)).join('');
+    $('vermas').hidden = lista.length <= verN;
+    $('vermas').textContent = `Ver más perfumes (${lista.length - verN} más)`;
     $('vacio').hidden = lista.length > 0;
     const hayFiltro = filtroTipo !== 'Todos' || filtroMarca || busqueda.trim();
     $('conteo').hidden = false;
@@ -1619,6 +1656,14 @@
     else if (act === 'menos') cambiarQty(id, -1);
   }
   $('grid').addEventListener('click', clicTarjeta);
+  $('pv-lista').addEventListener('click', clicTarjeta);
+  $('vermas').addEventListener('click', () => {
+    const lista = filtrados();
+    $('grid').insertAdjacentHTML('beforeend', lista.slice(verN, verN + PAGINA).map(p => cardHTML(p)).join(''));
+    verN += PAGINA;
+    $('vermas').hidden = lista.length <= verN;
+    $('vermas').textContent = `Ver más perfumes (${lista.length - verN} más)`;
+  });
   $('top-lista').addEventListener('click', clicTarjeta);
   $('cart-items').addEventListener('click', e => {
     const b = e.target.closest('[data-act]');
@@ -1655,8 +1700,16 @@
     const fechas = {};
     allProducts.forEach(p => { if (cupoPreventa(p)) fechas[p.preventaFecha] = (fechas[p.preventaFecha] || 0) + 1; });
     const fecha = Object.keys(fechas).sort((a, b) => fechas[b] - fechas[a])[0];
-    $('banner-pre').innerHTML = `<span class="wrap"><span>🕓 <b>Preventa abierta</b> · ${nPre} perfumes llegan el ${esc(fecha || '')}</span><span class="ir">Ver →</span></span>`;
-    $('banner-pre').hidden = !nPre;
+    $('banner-pre').hidden = true;
+    $('pv-zona').hidden = !nPre;
+    if (!nPre) return;
+    $('pv-titulo').textContent = `${nPre} perfumes llegan el ${fecha || ''}`;
+    $('pv-sub').textContent = 'Preventa abierta: apártalo hoy y asegura tu pieza antes de que se acabe.';
+    const pv = allProducts.filter(p => cupoPreventa(p) > 0)
+      .sort((a, b) => (enPreventa(b) - enPreventa(a)) || (RANKING.indexOf(a.id) + 1 || 999) - (RANKING.indexOf(b.id) + 1 || 999))
+      .slice(0, 10);
+    $('pv-lista').innerHTML = pv.map(p => cardHTML(p)).join('');
+    $('pv-todos').textContent = `Ver los ${nPre} de preventa →`;
   }
 
   /** Filtra el catálogo a la preventa y lo lleva ahí. */
