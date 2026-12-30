@@ -10,7 +10,7 @@
 <meta property="og:description" content="Desde 5 piezas pagas menos por cada una. Paquetes para empezar a revender.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://docs.google.com" crossorigin>
-<link rel="preconnect" href="https://drive.google.com">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap"></noscript>
 <script>
@@ -98,7 +98,7 @@
   .ejemplo-t p { margin: 0; font-size: 13px; color: var(--mute); font-weight: 700; }
   .ejemplo-t b { display: block; font-size: 15px; color: var(--ink); }
   .escala { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; list-style: none; margin: 0; padding: 0; }
-  @media (min-width: 700px) { .escala { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  @media (min-width: 700px) { .escala { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   .escala li { border: 1px solid var(--line); border-radius: 12px; padding: 9px 4px; text-align: center; background: var(--bg); }
   .escala small { display: block; font-size: 11.5px; font-weight: 700; color: var(--mute); }
   .escala b { display: block; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -372,6 +372,39 @@
   .vm-item .step { margin: 0; width: 104px; height: 32px; grid-template-columns: 32px 1fr 32px; background: #fff; }
   .vm-item .step button { height: 32px; font-size: 17px; }
   .vm-res { background: var(--bg); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+
+  /* ---------- Fin de año: contador, novedades, música ---------- */
+  .urg { background: linear-gradient(90deg, #b3001b, #e04a00); color: #fff; }
+  .urg .wrap { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding-block: 9px; font-size: 14px; font-weight: 700; text-align: center; }
+  .urg .reloj { font-variant-numeric: tabular-nums; background: rgba(0,0,0,.25); padding: 3px 9px; border-radius: 8px; font-weight: 800; letter-spacing: .02em; }
+  .hero-new { display: inline-flex; align-items: center; gap: 8px; background: rgba(242,185,56,.16); border: 1px solid rgba(242,185,56,.5); color: var(--oro); font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; margin: 0 0 14px; text-decoration: none; }
+  .hero-new i { width: 8px; height: 8px; border-radius: 50%; background: #ff4d3d; box-shadow: 0 0 0 0 rgba(255,77,61,.7); animation: latido 1.6s infinite; }
+  @keyframes latido { 0% { box-shadow: 0 0 0 0 rgba(255,77,61,.7); } 70% { box-shadow: 0 0 0 10px rgba(255,77,61,0); } 100% { box-shadow: 0 0 0 0 rgba(255,77,61,0); } }
+  .nvz { background: radial-gradient(120% 90% at 0% 0%, #3b2a06 0%, #0b1531 55%, #000 100%); color: #fff; }
+  .nvz .seccion { padding-block: 26px 22px; }
+  .nvz .ey { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; background: #ff3b2f; color: #fff; padding: 5px 10px; border-radius: 999px; margin: 0 0 10px; }
+  .nvz h2 { color: #fff; margin: 0; font-size: clamp(25px, 6.4vw, 36px); }
+  .nvz h2 em { font-style: normal; color: var(--oro); }
+  .nvz .lead { color: #d8deef; margin: 6px 0 0; }
+  .nvz .top-lista .card { color: var(--ink); border: 2px solid var(--oro); }
+  .nvz .marcas { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .nvz .marcas li { font-size: 12px; font-weight: 800; color: var(--oro); border: 1px solid rgba(242,185,56,.45); border-radius: 999px; padding: 4px 10px; }
+  .nvz-btn { display: block; text-align: center; margin-top: 14px; background: var(--oro); color: var(--ink); font-weight: 800; font-size: 16px; padding: 14px; border-radius: 14px; text-decoration: none; border: 0; width: 100%; }
+  .tag.new { background: #ff3b2f; color: #fff; text-transform: uppercase; letter-spacing: .04em; }
+  .tag.ult { background: #ff3b2f; color: #fff; animation: parpadeo 1.4s ease-in-out infinite; }
+  @keyframes parpadeo { 50% { opacity: .72; } }
+  .musica { position: fixed; left: 10px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 40; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 999px; width: 40px; height: 40px; padding: 0; background: rgba(11,21,49,.9); color: #fff; font-weight: 800; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+  .musica.on { background: var(--oro); color: var(--ink); }
+  .musica .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .musica .nota { font-size: 20px; line-height: 1; }
+  .musica.on .nota, .musica:not(.on) .eq { display: none; }
+  .musica .eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; }
+  .musica .eq i { width: 3px; height: 4px; background: currentColor; border-radius: 1px; }
+  .musica.on .eq i { animation: eq .9s ease-in-out infinite; }
+  .musica.on .eq i:nth-child(2) { animation-delay: .2s; } .musica.on .eq i:nth-child(3) { animation-delay: .4s; }
+  @keyframes eq { 50% { height: 12px; } }
+  body.con-barra .musica { bottom: calc(136px + env(safe-area-inset-bottom, 0px)); }
+  @media (prefers-reduced-motion: reduce) { .tag.ult, .hero-new i, .musica.on .eq i { animation: none; } }
 </style>
 </head>
 <body>
@@ -392,13 +425,16 @@
   </div>
 </header>
 
+<div class="urg" id="urg" hidden><div class="wrap"><span>🔥 <b>Precios de fin de año</b> · terminan en</span><span class="reloj" id="urg-reloj">--</span></div></div>
+
 <section class="hero">
   <div class="wrap">
+    <a class="hero-new" href="#novedades" id="hero-new" hidden><i></i><span id="hero-new-txt">Acaba de llegar pedido nuevo</span></a>
     <h1>Perfumes 100% originales a <em>precio de mayoreo</em></h1>
     <p class="hero-sub">Desde 5 piezas pagas menos. Envíos a todo México.</p>
     <div class="ctas">
-      <a class="cta prim" href="#catalogo">Ver catálogo</a>
-      <a class="cta sec" href="#recomendados">¿Qué me recomiendas?</a>
+      <a class="cta prim" href="#novedades" id="cta-nuevos">🔥 Ver lo nuevo</a>
+      <a class="cta sec" href="#catalogo">Ver catálogo</a>
     </div>
     <ul class="confia">
       <li>100% originales</li>
@@ -417,6 +453,17 @@
     <p class="lead" id="pv-sub">Apártalo hoy y asegura tu pieza.</p>
     <div class="top-lista" id="pv-lista"></div>
     <a class="pvz-btn" href="#preventa" id="pv-todos" onclick="irAPreventa(); return false;">Ver toda la preventa →</a>
+  </div>
+</section>
+
+<section class="nvz" id="novedades" hidden>
+  <div class="wrap seccion">
+    <p class="ey">🆕 Recién llegado</p>
+    <h2 id="nv-titulo">Acaba de llegar</h2>
+    <p class="lead">Piezas contadas: cuando se acaban, no vuelven hasta el próximo pedido.</p>
+    <ul class="marcas" id="nv-marcas"></ul>
+    <div class="top-lista" id="nv-lista"></div>
+    <button class="nvz-btn" type="button" id="nv-todos">Ver todo lo nuevo →</button>
   </div>
 </section>
 
@@ -469,6 +516,7 @@
       <div class="buscar"><input id="search" type="search" placeholder="Buscar perfume, marca o aroma…" autocomplete="off" enterkeyhint="search"></div>
       <div class="chips" id="chips">
         <button class="chip on" data-f="Todos">Todos</button>
+        <button class="chip pre" data-f="Nuevos" id="chip-nuevos" hidden>🆕 Nuevos</button>
         <button class="chip pre" data-f="Preventa" id="chip-preventa">🕓 Preventa</button>
         <button class="chip" data-f="Hombre">Hombre</button>
         <button class="chip" data-f="Mujer">Mujer</button>
@@ -525,6 +573,8 @@
     </div>
   </div>
 </section>
+
+<button class="musica" id="musica" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="nota" aria-hidden="true">♪</span><span id="musica-txt" class="sr">Música</span></button>
 
 <footer class="pie"><b>IanCarloMV</b> · Perfumería original al mayoreo<br>WhatsApp 476 160 4759</footer>
 
@@ -698,8 +748,7 @@
     { min: 5,   max: 14,   disc: 0.10, label: '5–14 pz',  tag: '−10%' },
     { min: 15,  max: 24,   disc: 0.15, label: '15–24 pz', tag: '−15%' },
     { min: 25,  max: 49,   disc: 0.18, label: '25–49 pz', tag: '−18%' },
-    { min: 50,  max: 99,   disc: 0.20, label: '50–99 pz', tag: '−20%' },
-    { min: 100, max: 9999, disc: 0.22, label: '100+ pz',  tag: '−22%' },
+    { min: 50,  max: 9999, disc: 0.20, label: '50+ pz',   tag: '−20%' },
   ];
 
   /* Paquetes: los perfumes salen de MASTER (foto, precio y existencia en vivo). Si uno se
@@ -718,6 +767,13 @@
       respaldo: ['ARM-SILL', 'ODSS-ART', 'ARM-MSKY', 'LTF-YELX-EDP', 'ODSS-BHM', 'ODSS-WHT'],
       incluye: '6 muestras para tus clientes, guía de ventas completa y acceso prioritario al grupo', envioGratis: true,
     },
+    // Lo recién llegado de Zimaxx (dic 2026): valor suelto ~$4,726, costo ~$2,785 → margen ~30%.
+    {
+      id: 5, nombre: 'Pack Novedades', precio: 3999, piezas: 5, badge: '🆕 RECIÉN LLEGADO',
+      ids: ['RAS-HBOA-EDP', 'RAS-HLAMER-EDP', 'RY-ACQUA-EDP', 'ODSS-PINKPOP', 'BHA-ROMI-SET'],
+      respaldo: ['RY-AZUL-EDP', 'RAS-HPLUC-EDP', 'CKL-ETER-EDT-M', 'EMP-MELAN-EDP'],
+      incluye: '5 de los modelos que acaban de llegar', envioGratis: true,
+    },
     // Paquetes grandes para subir el ticket: mitad más vendidos, mitad mercancía que no se mueve.
     // "ID*n" = n piezas de ese perfume. Máximo 20% abajo del valor; margen arriba de 25%.
     {
@@ -727,21 +783,11 @@
       respaldo: [],
       incluye: '10 de los más vendidos + 10 modelos para variar tu catálogo',
     },
-    {
-      id: 4, nombre: 'Pack Distribuidor', precio: 17599, piezas: 30, grande: true, bono: true, envioGratis: true,
-      ids: ['ODSS-MND*3', 'AFN-9AM*3', 'ODSS-MEGA*3', 'BHA-ROM-PH*2', 'RAS-HMAL-EDP*2', 'EMP-ST53*2',
-        'RAS-HATL*2', 'HB-SCENT-EDT', 'LAC-RED-EDT', 'LAT-ECL', 'LAT-GLORY', 'CH-212VIP-W-EDP', 'LAT-ATH', 'ARM-SILL',
-        'MB-EMB-EDT', 'YUM', 'DK-BD', 'PH-CC-EDP', 'JDP-HERO', 'ODSS-WHT-MINI'],
-      respaldo: [],
-      incluye: '15 de los más vendidos + 15 modelos para variar tu catálogo',
-    },
     // Ofertas: perfumes con existencia que casi no se venden (más de 6 meses de inventario al
     // ritmo de los últimos 90 días). Máximo 20% abajo del valor y siempre arriba del costo.
     // Sin respaldo: si uno se acaba, el paquete deja de mostrarse.
     { id: 11, oferta: true, nombre: 'Pack Caballero', precio: 2999, piezas: 4, ids: ['RAS-HATL', 'HB-SCENT-EDT', 'LAC-RED-EDT', 'JDP-HERO'], respaldo: [] },
-    { id: 12, oferta: true, nombre: 'Pack Dama', precio: 3399, piezas: 4, ids: ['CH-212VIP-W-EDP', 'ARG-CLOUDI', 'DK-BD', 'LAT-ECL'], respaldo: [] },
     { id: 13, oferta: true, nombre: 'Pack Árabe', precio: 2199, piezas: 4, ids: ['ARM-SILL', 'ARM-MILE', 'LAT-GLORY', 'LAT-ATH'], respaldo: [] },
-    { id: 14, oferta: true, nombre: 'Pack Premium', precio: 6199, piezas: 3, ids: ['VAL-BIRI-EDP', 'JPG-UM', 'YSL-Y'], respaldo: [] },
     { id: 15, oferta: true, nombre: 'Pack Económico', precio: 899, piezas: 6, ids: ['CUBA-GREEN-EDT', 'CUBA-ROYAL-EDT', 'CUBA-BLACK-EDT', 'AERO-GG-BM', 'AERO-TD-BM', 'ADI-FR-DEO'], respaldo: [] },
   ];
   // Respaldo si no carga el ranking en vivo (VENTAS desde el 28/07), en orden: el catálogo
@@ -782,6 +828,19 @@
   };
   const waLink = texto => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(texto)}`;
 
+
+  /* ===== Fin de año: lo recién llegado, contador y música ===== */
+  // Pedido Zimaxx dic 2026 (llegó el 30/12). Orden = los más llamativos primero.
+  const NOVEDADES = ['RAS-HBOA-EDP', 'RAS-HPDUL-EDP', 'RAS-HPLUC-EDP', 'RAS-HLAMER-EDP', 'VER-FLAME', 'MOSCH-TOY2', 'MOSCH-TOY2-W',
+    'RY-ACQUA-EDP', 'RY-AZUL-EDP', 'RY-ELIX-EDP', 'ODSS-PINKPOP', 'BHA-ROMI-SET', 'ARG-CLDP-EDP', 'ARG-ARI', 'ARG-SLC', 'AH-AOG',
+    'LATTF-KHAM', 'LTFF-ASADB', 'LTF-YAR-EDP', 'LTF-YMO-EDP', 'ODSS-BHM', 'ODSS-CNDEE', 'ODSS-ART', 'BHA-ROM-PH', 'EMP-MELAN-EDP',
+    'CKL-ETER-EDP', 'CKL-ETER-EDT-M', 'CKL-IN2U-EDT', 'CKL-IN2M-EDT', 'ARM-CDNI-106', 'ARM-EXTR-PAR', 'CLD-INT-W', 'JDP-X-EDT',
+    'HOL-FNW', 'HOL-FVW', 'NAU-VYSP-EDT', 'NAU-N83'];
+  const NOVEDADES_HASTA = new Date('2027-01-31T23:59:59-06:00');   // después ya no se marcan como nuevos
+  const OFERTA_FIN = new Date('2026-12-31T23:59:59-06:00');        // contador "precios de fin de año"
+  const OFERTA_ACTIVA = () => Date.now() < OFERTA_FIN.getTime();
+  const esNuevo = p => Date.now() < NOVEDADES_HASTA.getTime() && NOVEDADES.includes(p.id);
+
   /* ===== Datos de la hoja (gviz) ===== */
   async function pedirHoja(hoja, select, headers) {
     const tq = select ? '&tq=' + encodeURIComponent('select ' + select) : '';
@@ -800,11 +859,23 @@
   }
   function fotoURL(foto, w) {
     if (!foto) return '';
-    return /^https?:/.test(foto) ? foto : `https://drive.google.com/thumbnail?id=${foto}&sz=w${w}`;
+    // Las fotos viven en esta misma página (carpeta f/, WebP de ~6 KB). Google Drive frenaba las
+    // fotos cuando se pedían muchas juntas (40–50% fallaban): por eso no cargaba con datos.
+    return /^https?:/.test(foto) ? foto : `f/${foto}.webp`;
   }
 
   /** PREVENTA_FECHA viene como "Date(y,m,d)" (mes desde 0). Las celdas vacías llegan como
    *  1899 — esas no son fecha. Se toma el mediodía para no brincar de día por zona horaria. */
+  /** Foto nueva que aún no está en f/: se intenta Google directo y luego Drive. */
+  function fotoRespaldo(img, id) {
+    const n = +(img.dataset.r || 0);
+    img.dataset.r = n + 1;
+    if (n === 0 && id) img.src = `https://lh3.googleusercontent.com/d/${id}=w300`;
+    else if (n === 1 && id) img.src = `https://drive.google.com/thumbnail?id=${id}&sz=w300`;
+    else img.style.visibility = 'hidden';
+  }
+  window.fotoRespaldo = fotoRespaldo;
+
   function fechaPreventa(raw, mes) {
     if (!raw) return null;
     const m = String(raw).match(/^Date\((\d+),(\d+),(\d+)/);
@@ -874,6 +945,7 @@
     $('chip-preventa').textContent = `🕓 Preventa (${nPre})`;
     $('chip-preventa').hidden = nPre === 0;
     pintarBannerPreventa(nPre);
+    renderNovedades();
     renderEjemplo();
     renderTop();
     renderPaquetes();
@@ -1032,7 +1104,7 @@
   /* ===== Portada, ejemplo de precios y paquetes ===== */
   function imgHTML(p, w, lazy = true) {
     if (!p.foto) return `<span class="sinfoto">${esc((p.marca || '?')[0])}</span>`;
-    return `<img src="${esc(fotoURL(p.foto, w))}" alt="" ${lazy ? 'loading="lazy" ' : ''}decoding="async" width="${w}" height="${w}" onerror="this.style.visibility='hidden'">`;
+    return `<img src="${esc(fotoURL(p.foto, w))}" alt="" ${lazy ? 'loading="lazy" ' : ''}decoding="async" width="${w}" height="${w}" onerror="fotoRespaldo(this,'${esc(p.foto)}')">`;
   }
 
   function productoEjemplo() {
@@ -1097,7 +1169,7 @@
         (ahorro > 0 ? `<p class="pk-ahorro">Ahorras ${dinero(ahorro)}${pk.envioGratis ? ' + el envío' : ''}</p>` : '') +
       `</div>` +
       (pk.oferta || pk.bono ? '<p class="pk-bono">🎁 Bono: en tu próximo pedido pagas un nivel de mayoreo arriba</p>' : '') +
-      `<p class="pk-pie"><span class="vence">${pk.oferta || pk.grande ? `Quedan ${a.quedan} paquete${a.quedan === 1 ? '' : 's'}` : '⏳ Precio válido esta semana'}</span></p>` +
+      `<p class="pk-pie"><span class="vence">${pk.oferta || pk.grande ? `Quedan ${a.quedan} paquete${a.quedan === 1 ? '' : 's'}` : (OFERTA_ACTIVA() ? '⏳ Precio de fin de año' : '⏳ Precio válido esta semana')}</span></p>` +
       `<button class="btn${!pk.oferta && !pk.grande && pk.badge ? ' oro' : ''}" type="button" data-pack="${pk.id}">Quiero el ${esc(pk.nombre)}</button>` +
       `</article>`;
   }
@@ -1132,6 +1204,7 @@
     const palabras = norm(busqueda).split(/\s+/).filter(Boolean);
     return allProducts.filter(p => {
       if (filtroTipo === 'Preventa') { if (!cupoPreventa(p)) return false; }
+      else if (filtroTipo === 'Nuevos') { if (!esNuevo(p)) return false; }
       else if (filtroTipo !== 'Todos' && p.tipo !== filtroTipo) return false;
       if (filtroMarca && p.marca !== filtroMarca) return false;
       if (palabras.length) {
@@ -1174,8 +1247,9 @@
     let tag = '';
     if (max <= 0) tag = '<span class="tag ago">Agotado</span>';
     else if (pre) tag = '<span class="tag pre">Preventa</span>';
+    else if (esNuevo(p)) tag = p.stock <= 3 ? `<span class="tag ult">🔥 Últimas ${p.stock}</span>` : '<span class="tag new">Nuevo</span>';
     else if (esTop(p)) tag = '<span class="tag top">Más vendido</span>';
-    else if (p.stock <= 3 && !cupoPreventa(p)) tag = `<span class="tag poc">Quedan ${p.stock}</span>`;
+    else if (p.stock <= 3 && !cupoPreventa(p)) tag = `<span class="tag ult">Quedan ${p.stock}</span>`;
     const cam = !pre && p.stock > 0 && cupoPreventa(p) > 0
       ? `<p class="cam">🕓 Preventa: +${cupoPreventa(p)} llegan el ${esc(p.preventaCorta)}</p>` : '';
     const pvb = cupoPreventa(p) > 0 ? `<p class="pvb">${pre ? '🕓 Preventa · llega' : '🕓 Más en preventa ·'} ${esc(p.preventaCorta)}</p>` : '';
@@ -1695,6 +1769,104 @@
 
   if (MODO_PRUEBA) $('aviso-prueba').hidden = false;
 
+
+  /** Sección de lo recién llegado: solo lo que tiene existencia, lo más llamativo primero. */
+  function renderNovedades() {
+    const nv = NOVEDADES.map(id => byId[id]).filter(p => p && esNuevo(p) && p.stock > 0)
+      .sort((a, b) => (b.foto ? 1 : 0) - (a.foto ? 1 : 0));
+    const hay = nv.length >= 4;
+    $('novedades').hidden = !hay;
+    $('chip-nuevos').hidden = !hay;
+    $('hero-new').hidden = !hay;
+    $('cta-nuevos').hidden = !hay;
+    if (!hay) return;
+    const piezas = nv.reduce((s, p) => s + p.stock, 0);
+    $('chip-nuevos').textContent = `🆕 Nuevos (${nv.length})`;
+    $('nv-titulo').innerHTML = `Acaban de llegar <em>${nv.length} modelos</em>`;
+    $('hero-new-txt').textContent = `Recién llegado: ${nv.length} modelos nuevos · pocas piezas`;
+    const marcas = [...new Set(nv.map(p => p.marca))].slice(0, 8);
+    $('nv-marcas').innerHTML = marcas.map(m => `<li>${esc(m)}</li>`).join('');
+    $('nv-lista').innerHTML = nv.slice(0, 12).map(p => cardHTML(p)).join('');
+    $('nv-todos').textContent = `Ver los ${nv.length} nuevos (${piezas} piezas en total) →`;
+  }
+  function irANuevos() {
+    const b = document.querySelector('#chips [data-f="Nuevos"]');
+    if (!b || b.hidden) return false;
+    b.click();
+    $('catalogo').scrollIntoView();
+    return true;
+  }
+  $('nv-todos').addEventListener('click', irANuevos);
+  $('nv-lista').addEventListener('click', clicTarjeta);
+
+  /** Contador de "precios de fin de año". Al vencer, se oculta solo. */
+  function tickOferta() {
+    const ms = OFERTA_FIN.getTime() - Date.now();
+    if (ms <= 0) { $('urg').hidden = true; return false; }
+    const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
+    const dos = n => String(n).padStart(2, '0');
+    $('urg-reloj').textContent = (d ? d + 'd ' : '') + `${dos(hh)}:${dos(mm)}:${dos(ss)}`;
+    $('urg').hidden = false;
+    return true;
+  }
+  if (tickOferta()) { const tOf = setInterval(() => { if (!tickOferta()) clearInterval(tOf); }, 1000); }
+
+  /** Música de fondo generada en el navegador (no descarga nada: cero datos). Solo suena si el
+   *  cliente la activa; los celulares no dejan reproducir sonido sin tocar la pantalla. */
+  const musica = (() => {
+    let ctx = null, master = null, timer = null, paso = 0, on = false;
+    const ACORDES = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 59], [55, 59, 62, 65]]; // Am7 Fmaj7 Cmaj7 G7
+    const hz = n => 440 * Math.pow(2, (n - 69) / 12);
+    function nota(f, t, dur, vol, tipo) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = tipo; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(vol, t + Math.min(0.08, dur / 3));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+    }
+    function compas() {
+      const t = ctx.currentTime + 0.05, ac = ACORDES[paso % ACORDES.length], beat = 0.62;
+      ac.forEach(n => nota(hz(n), t, beat * 4, 0.035, 'triangle'));          // colchón
+      nota(hz(ac[0] - 12), t, beat * 1.6, 0.09, 'sine');                      // bajo
+      nota(hz(ac[0] - 12), t + beat * 2, beat * 1.6, 0.07, 'sine');
+      [0, 2, 1, 3, 2, 1, 3, 2].forEach((k, i) => nota(hz(ac[k] + 12), t + i * beat / 2, beat * 0.9, 0.025, 'sine')); // arpegio
+      paso++;
+    }
+    function encender() {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        ctx = new AC();
+        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
+        master = ctx.createGain(); master.gain.value = 0.0001;
+        master.connect(lp); lp.connect(ctx.destination);
+      }
+      ctx.resume();
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setTargetAtTime(0.9, ctx.currentTime, 0.4);
+      compas(); timer = setInterval(compas, 0.62 * 4 * 1000);
+      return true;
+    }
+    function apagar() {
+      clearInterval(timer); timer = null;
+      if (ctx) master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.2);
+    }
+    return {
+      toggle() {
+        on = !on && encender();
+        if (!on) apagar();
+        $('musica').classList.toggle('on', on);
+        $('musica').setAttribute('aria-pressed', String(on));
+        $('musica-txt').textContent = on ? 'Música ✓' : 'Música';
+      },
+      pausar() { if (on) apagar(); },
+      seguir() { if (on) encender(); },
+    };
+  })();
+  $('musica').addEventListener('click', () => musica.toggle());
+  document.addEventListener('visibilitychange', () => document.hidden ? musica.pausar() : musica.seguir());
+
   /** Aviso de arriba: cuántos perfumes vienen y la fecha de llegada más común. */
   function pintarBannerPreventa(nPre) {
     const fechas = {};
@@ -1727,6 +1899,7 @@
   function aplicarHashInicial() {
     if (hashAplicado) return;
     if (location.hash === '#preventa') { if (irAPreventa()) hashAplicado = true; }
+    else if (location.hash === '#nuevos') { if (irANuevos()) hashAplicado = true; }
     else if (location.hash === '#ofertas' && !$('ofertas').hidden) { $('ofertas').scrollIntoView(); hashAplicado = true; }
   }
   window.addEventListener('hashchange', () => { if (location.hash === '#preventa') irAPreventa(); });
